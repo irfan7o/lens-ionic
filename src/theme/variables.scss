@@ -1,2 +1,156 @@
-// For information on how to create your own theme, please see:
-// http://ionicframework.com/docs/theming/
+// Lens App - Custom Theme
+// Blue, Gray, White Modern Design
+
+/** Ionic CSS Variables **/
+:root {
+  /** Primary - Blue Theme **/
+  --ion-color-primary: #3b82f6;
+  --ion-color-primary-rgb: 59,130,246;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255,255,255;
+  --ion-color-primary-shade: #3470d8;
+  --ion-color-primary-tint: #4f8ff7;
+
+  /** Secondary - Light Blue **/
+  --ion-color-secondary: #60a5fa;
+  --ion-color-secondary-rgb: 96,165,250;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255,255,255;
+  --ion-color-secondary-shade: #5492dc;
+  --ion-color-secondary-tint: #70adfb;
+
+  /** Tertiary - Gray **/
+  --ion-color-tertiary: #6b7280;
+  --ion-color-tertiary-rgb: 107,114,128;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255,255,255;
+  --ion-color-tertiary-shade: #5e6470;
+  --ion-color-tertiary-tint: #7a808d;
+
+  /** Success - Green **/
+  --ion-color-success: #10b981;
+  --ion-color-success-rgb: 16,185,129;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255,255,255;
+  --ion-color-success-shade: #0ea371;
+  --ion-color-success-tint: #28c28e;
+
+  /** Warning - Yellow **/
+  --ion-color-warning: #f59e0b;
+  --ion-color-warning-rgb: 245,158,11;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255,255,255;
+  --ion-color-warning-shade: #d8890a;
+  --ion-color-warning-tint: #f6a823;
+
+  /** Danger - Red **/
+  --ion-color-danger: #ef4444;
+  --ion-color-danger-rgb: 239,68,68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255,255,255;
+  --ion-color-danger-shade: #d23c3c;
+  --ion-color-danger-tint: #f15757;
+
+  /** Light - Very Light Gray **/
+  --ion-color-light: #f9fafb;
+  --ion-color-light-rgb: 249,250,251;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0,0,0;
+  --ion-color-light-shade: #dbe1e8;
+  --ion-color-light-tint: #fafbfc;
+
+  /** Medium - Medium Gray **/
+  --ion-color-medium: #9ca3af;
+  --ion-color-medium-rgb: 156,163,175;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255,255,255;
+  --ion-color-medium-shade: #898f9a;
+  --ion-color-medium-tint: #a6acb8;
+
+  /** Dark - Dark Gray **/
+  --ion-color-dark: #1f2937;
+  --ion-color-dark-rgb: 31,41,55;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255,255,255;
+  --ion-color-dark-shade: #1b2431;
+  --ion-color-dark-tint: #353c4b;
+
+  /** Background Colors **/
+  --ion-background-color: #f8fafc;
+  --ion-background-color-rgb: 248,250,252;
+
+  --ion-text-color: #1f2937;
+  --ion-text-color-rgb: 31,41,55;
+
+  --ion-color-step-50: #f8fafc;
+  --ion-color-step-100: #f1f5f9;
+  --ion-color-step-150: #e2e8f0;
+  --ion-color-step-200: #cbd5e1;
+  --ion-color-step-250: #94a3b8;
+  --ion-color-step-300: #64748b;
+  --ion-color-step-350: #475569;
+  --ion-color-step-400: #334155;
+  --ion-color-step-450: #1e293b;
+  --ion-color-step-500: #0f172a;
+  --ion-color-step-550: #020617;
+  --ion-color-step-600: #000000;
+  --ion-color-step-650: #000000;
+  --ion-color-step-700: #000000;
+  --ion-color-step-750: #000000;
+  --ion-color-step-800: #000000;
+  --ion-color-step-850: #000000;
+  --ion-color-step-900: #000000;
+  --ion-color-step-950: #000000;
+}
+
+/** Custom CSS Classes **/
+.lens-gradient {
+  background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+}
+
+.lens-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.lens-scan-frame {
+  border: 3px solid var(--ion-color-primary);
+  border-radius: 12px;
+  position: relative;
+}
+
+.lens-scan-frame::before,
+.lens-scan-frame::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--ion-color-primary);
+}
+
+.lens-scan-frame::before {
+  top: -3px;
+  left: -3px;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 8px;
+}
+
+.lens-scan-frame::after {
+  top: -3px;
+  right: -3px;
+  border-left: none;
+  border-bottom: none;
+  border-top-right-radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color: #1f2937;
+    --ion-background-color-rgb: 31,41,55;
+    --ion-text-color: #f9fafb;
+    --ion-text-color-rgb: 249,250,251;
+    --ion-toolbar-background: #374151;
+    --ion-item-background: #374151;
+  }
+}

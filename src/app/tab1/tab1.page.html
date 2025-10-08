@@ -1,17 +1,135 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar class="lens-gradient">
     <ion-title>
-      Tab 1
+      <ion-icon name="search" slot="start"></ion-icon>
+      Lens Scanner
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <!-- Camera Preview Section -->
+  <div class="camera-container" *ngIf="!capturedImage">
+    <div class="camera-preview">
+      <img *ngIf="previewImage" [src]="previewImage" class="preview-image" />
+      <div *ngIf="!previewImage" class="camera-placeholder">
+        <ion-icon name="camera" size="large"></ion-icon>
+        <p>Arahkan kamera ke produk</p>
+      </div>
+      
+      <!-- Scan Frame Overlay -->
+      <div class="scan-overlay">
+        <div class="lens-scan-frame scan-frame">
+          <div class="scan-line"></div>
+        </div>
+        <p class="scan-instruction">Posisikan produk dalam frame untuk scan</p>
+      </div>
+    </div>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+    <!-- Camera Controls -->
+    <div class="camera-controls">
+      <ion-button 
+        *ngIf="hasMultipleCameras" 
+        fill="clear" 
+        shape="round" 
+        (click)="switchCamera()"
+        class="control-button">
+        <ion-icon name="camera-reverse" slot="icon-only"></ion-icon>
+      </ion-button>
+
+      <ion-button 
+        class="capture-button" 
+        shape="round" 
+        (click)="capturePhoto()"
+        [disabled]="isProcessing">
+        <ion-icon *ngIf="!isProcessing" name="radio-button-on" size="large"></ion-icon>
+        <ion-spinner *ngIf="isProcessing" name="circular"></ion-spinner>
+      </ion-button>
+
+      <ion-button 
+        fill="clear" 
+        shape="round" 
+        (click)="selectFromGallery()"
+        class="control-button">
+        <ion-icon name="images" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Results Section -->
+  <div *ngIf="capturedImage && identifiedProduct" class="results-container">
+    <ion-card class="lens-card result-card">
+      <div class="captured-image-container">
+        <img [src]="capturedImage" class="captured-image" />
+        <ion-button 
+          fill="clear" 
+          size="small" 
+          (click)="retakePhoto()"
+          class="retake-button">
+          <ion-icon name="camera" slot="start"></ion-icon>
+          Scan Ulang
+        </ion-button>
+      </div>
+    </ion-card>
+
+    <ion-card class="lens-card product-card">
+      <ion-card-header>
+        <ion-card-title>{{ identifiedProduct.name }}</ion-card-title>
+        <ion-card-subtitle>
+          <ion-chip color="success">
+            <ion-icon name="checkmark" slot="start"></ion-icon>
+            {{ getConfidencePercent() }}% Akurasi
+          </ion-chip>
+        </ion-card-subtitle>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <p>{{ identifiedProduct.description }}</p>
+        <ion-chip *ngIf="identifiedProduct.category" color="tertiary">
+          {{ identifiedProduct.category }}
+        </ion-chip>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- E-commerce Links -->
+    <ion-card class="lens-card ecommerce-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="storefront" slot="start"></ion-icon>
+          Cari di E-commerce
+        </ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="6" *ngFor="let store of ecommerceStores">
+              <ion-button 
+                expand="block" 
+                fill="outline" 
+                (click)="openEcommerce(store)"
+                class="ecommerce-button">
+                <span class="store-icon">{{ store.icon }}</span>
+                {{ store.name }}
+                <ion-icon name="open" slot="end"></ion-icon>
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isProcessing" class="loading-container">
+    <ion-card class="lens-card loading-card">
+      <ion-card-content>
+        <div class="loading-content">
+          <ion-spinner name="circular" color="primary"></ion-spinner>
+          <h3>Mengidentifikasi Produk</h3>
+          <p>AI sedang menganalisis gambar...</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
 </ion-content>
