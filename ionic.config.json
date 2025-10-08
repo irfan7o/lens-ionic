@@ -1,0 +1,7 @@
+{
+  "name": "lens-ionic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
